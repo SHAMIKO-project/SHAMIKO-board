@@ -635,10 +635,6 @@
       },
       {
         "netclass": "Power_Low",
-        "pattern": "+2V5"
-      },
-      {
-        "netclass": "Power_Low",
         "pattern": "+1V25"
       },
       {
@@ -857,7 +853,7 @@
     ],
     [
       "762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f",
-      "Power(VCC1V25C, VCC1V8, VCC2V5)"
+      "Power(VCC1V8,VCC3V3M,VCC3V3C)"
     ],
     [
       "0f7e5d6c-5ed3-4d2c-b302-960676ebac6e",

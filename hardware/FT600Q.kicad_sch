@@ -3541,7 +3541,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "FT600 2.5V Power Line"
+	(text "FT600 3.3V Power Line"
 		(exclude_from_sim no)
 		(at 265.938 29.464 0)
 		(effects
