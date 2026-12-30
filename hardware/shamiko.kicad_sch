@@ -1211,7 +1211,7 @@
 			(color 0 0 0 0.0000)
 		)
 		(uuid "762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f")
-		(property "Sheetname" "Power(VCC1V25C, VCC1V8, VCC2V5)"
+		(property "Sheetname" "Power(VCC1V8,VCC3V3M,VCC3V3C)"
 			(at 64.008 62.992 0)
 			(effects
 				(font
@@ -1220,7 +1220,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch"
+		(property "Sheetfile" "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch"
 			(at 63.5 65.3546 0)
 			(show_name yes)
 			(effects

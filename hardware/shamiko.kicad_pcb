@@ -4729,8 +4729,8 @@
 		)
 		(property ki_fp_filters "R_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/a981e496-c764-49ca-8c72-bc21a57be4f6")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -10606,8 +10606,8 @@
 		)
 		(property ki_fp_filters "R_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/6017e05f-b31a-43d0-8ca3-3b715084b23b")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -14888,8 +14888,8 @@
 		)
 		(property ki_fp_filters "Pin* Test*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/75c4d13f-d676-4e80-b1b1-b935b9bd5249")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom dnp)
 		(fp_circle
 			(center 0 0)
@@ -15829,8 +15829,8 @@
 		)
 		(property ki_fp_filters "R_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/9d587ae1-5e6c-44ac-b6ea-235dffb45215")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -17556,8 +17556,8 @@
 		)
 		(property ki_fp_filters "C_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/28f4d3b4-a104-490e-a073-3a7e2b24037b")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 0.51)
@@ -20206,8 +20206,8 @@
 		)
 		(property ki_fp_filters "C_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/e171debc-0938-4f29-9856-64d6e16d5c8f")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 0.51)
@@ -21526,8 +21526,8 @@
 		)
 		(property ki_fp_filters "C_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/718e17be-ed6e-4113-8619-9dad23e82fd4")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 0.51)
@@ -26317,8 +26317,8 @@
 		)
 		(property ki_fp_filters "C_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/da98fa6d-0535-4472-801d-23ab76dafc12")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 0.51)
@@ -30249,8 +30249,8 @@
 		)
 		(property ki_fp_filters "R_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/8deb8bf5-3c82-40db-b7a0-50e6a4641351")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -31278,8 +31278,8 @@
 		)
 		(property ki_fp_filters "R_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/f6fa327c-4862-4f08-b7c3-0c28619f3dc5")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -33990,8 +33990,8 @@
 		)
 		(property ki_fp_filters "C_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/707a0815-aed2-4d3b-9d28-0a84c5ab93db")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 0.51)
@@ -35287,8 +35287,8 @@
 		)
 		(property ki_fp_filters "C_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/e066d39e-09bc-4052-a64e-ab848660f692")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 0.51)
@@ -35551,8 +35551,8 @@
 		)
 		(property ki_fp_filters "C_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/d006d2a8-9fdb-4881-877d-5b0b3c6bd067")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 0.51)
@@ -37331,8 +37331,8 @@
 			)
 		)
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/5b35bdfe-1206-430f-97b8-4abe1232c3d3")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -1.5 1.5)
@@ -39030,8 +39030,8 @@
 			)
 		)
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/fe54e559-c18e-4b4e-87c9-f91b810b22e6")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -1.5 1.5)
@@ -40313,8 +40313,8 @@
 		)
 		(property ki_fp_filters "R_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/1ac865c6-3187-42ca-81ca-7fb7eb6ed8ed")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -45028,8 +45028,8 @@
 		)
 		(property ki_fp_filters "Pin* Test*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/72027e31-2271-4fa8-90ed-6e9327c886e1")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom dnp)
 		(fp_circle
 			(center 0 0)
@@ -55974,8 +55974,8 @@
 		)
 		(property ki_fp_filters "C_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/a25c867c-f871-46df-b709-4fd4e44429a3")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 0.51)
@@ -56241,8 +56241,8 @@
 		)
 		(property ki_fp_filters "Pin* Test*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/44c0c603-a015-4b97-bb3c-f201cbbcfd92")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom dnp)
 		(fp_circle
 			(center 0 0)
@@ -76765,8 +76765,8 @@
 		)
 		(property ki_fp_filters "R_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/ead40c88-c7d1-4395-b8f7-fe9e6bb86a1b")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -84310,8 +84310,8 @@
 			)
 		)
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/ccc31a94-fc4f-4e4c-b976-4b64c715030f")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -1.5 1.5)
@@ -89760,8 +89760,8 @@
 		)
 		(property ki_fp_filters "C_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/a7170a86-2df0-41d9-bec3-4972e9861669")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 0.51)
@@ -91718,8 +91718,8 @@
 		)
 		(property ki_fp_filters "R_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/0158ffe9-aed9-4b52-9d7f-05e48605b778")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -122259,8 +122259,8 @@
 		)
 		(property ki_fp_filters "R_*")
 		(path "/762e93e9-9ae8-49b0-a8b6-ef1d87b92e2f/10a69065-ab83-4b4f-828c-50d21a0412d2")
-		(sheetname "/Power(VCC1V25C, VCC1V8, VCC2V5)/")
-		(sheetfile "Power(VCC1V2C,VCC2V5,VCC2V8).kicad_sch")
+		(sheetname "/Power(VCC1V8,VCC3V3M,VCC3V3C)/")
+		(sheetfile "Power(VCC1V8,VCC3V3M,VCC3V3C).kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -157286,7 +157286,7 @@
 			)
 		)
 	)
-	(gr_text "2.5VM"
+	(gr_text "3.3VM"
 		(at 114.5032 72.3392 0)
 		(layer "F.SilkS")
 		(uuid "37e7861e-1cb1-4155-9efe-475315ac5c27")
@@ -157323,7 +157323,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "3.3V"
+	(gr_text "5V"
 		(at 159.258 172.72 90)
 		(layer "F.SilkS")
 		(uuid "4eeb6765-42f6-46ec-b519-34db70de4901")
@@ -157347,7 +157347,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "2.5V"
+	(gr_text "3.3V"
 		(at 154.178 172.72 90)
 		(layer "F.SilkS")
 		(uuid "5692ff1a-f7a2-4c28-8292-791f14a3810e")
@@ -157359,7 +157359,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "2.5V"
+	(gr_text "3.3V"
 		(at 67.818 172.72 90)
 		(layer "F.SilkS")
 		(uuid "5f189910-e1ec-43f5-85f6-2562e278967f")
@@ -157588,7 +157588,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "3.3V"
+	(gr_text "5V"
 		(at 72.898 172.72 90)
 		(layer "F.SilkS")
 		(uuid "66217e2e-b40c-4f21-b20e-3525c9691dc9")
@@ -157803,7 +157803,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "2.5VC"
+	(gr_text "3.3VC"
 		(at 87.3 72.3392 0)
 		(layer "F.SilkS")
 		(uuid "7682f019-2c75-429d-a73d-e7a247d695c3")
