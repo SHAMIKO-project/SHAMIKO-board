@@ -5,8 +5,9 @@
 % クラスオプションに書くことでgraphicx・color・hyperrefすべてに適用されます。
 % ※コンパイラをLuaLaTeXにしている場合は [dvipdfmx] を削除してください。
 \usepackage{graphicx, color}
+\usepackage{pdfpages} % 回路図PDFの連結に使う
 \usepackage[hidelinks]{hyperref} % 目次・参照にリンクを付ける
-latex\renewcommand{\topfraction}{0.9}
+\renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.8}
 \renewcommand{\textfraction}{0.07}
 \renewcommand{\floatpagefraction}{0.8}
@@ -29,7 +30,7 @@ latex\renewcommand{\topfraction}{0.9}
 SHAMIKOはSAKURA-Gと同等の機能を実現することを目標として開発された、電力解析攻撃の実験用基板である。XilinxのFPGAであるSpartan-7を搭載しており、ISEではなく最新のVivadoを用いた開発が可能である。
 % 引用したい場合は \cite などで文献参照を追加してください。
 
-図\ref{fig:block_diagram}にSHAMIKOの概略図を示す。SHAMIKOには2台のFPGAが搭載されており、1台は制御及びPCとの通信用のController FPGA、もう1台は電力解析対象の回路を実装するためのMain FPGAである。
+図\ref{fig:block_diagram}にSHAMIKOの概略図を示す。SHAMIKOには2台のFPGAが搭載されており、1台は制御及びPCとの通信用のControl FPGA、もう1台は電力解析対象の回路を実装するためのMain FPGAである。
 Main FPGAのロジックの電源ラインにはシャント抵抗が挿入されており、回路が演算を行う際の消費電力が電位差となって現れる。シャント抵抗の負荷側には増幅用のアンプが接続されており、電力消費によって発生した電圧変動を増幅してそのままオシロスコープに接続することが可能である。
 
 SHAMIKOは完全にオープンソースな基板である。KiCadのプロジェクトファイルに含まれる回路図データ、基板設計データはもちろんのこと、プロジェクト固有のライブラリも含めすべて公開されており、自由に改変可能である。
@@ -77,7 +78,7 @@ DC-DCとLDOの二段で降圧する理由は次の2点である。
   \item LDOのドロップ電圧を下げ降圧の変換効率を上げるため。
 \end{enumerate}
 
-1.2\,V系の電源はFPGAのコア電源であるVCC\_INTを作るためだけに存在する。Controller FPGAとMain FPGAがそれぞれ独立したLDOで降圧した電源を持つ理由は、Controller FPGAの電源ラインのノイズがMain FPGAの電源ラインに影響することを防ぐためである。本基板は電力解析用のFPGA基板であるため、極力Main FPGAの電源ラインにノイズが乗らないように、ノイズの少ない電源ICを使い、重要な電源は独立させるようにしている。
+1.2\,V系の電源はFPGAのコア電源であるVCC\_INTを作るためだけに存在する。Control FPGAとMain FPGAがそれぞれ独立したLDOで降圧した電源を持つ理由は、Control FPGAの電源ラインのノイズがMain FPGAの電源ラインに影響することを防ぐためである。本基板は電力解析用のFPGA基板であるため、極力Main FPGAの電源ラインにノイズが乗らないように、ノイズの少ない電源ICを使い、重要な電源は独立させるようにしている。
 
 
 5\,Vはコア電源以外の電源や、周辺回路の電源をつくるために使われる。Control FPGAおよびMain FPGA用のIOの3.3\,V電源、VCC\_AUXなどの1.8\,V電源に降圧して使われる。また、その他USBインタフェースICの3.3\,V電源などもこの5\,V電源から降圧して使われる。
@@ -98,7 +99,7 @@ FPGAの電源はVCC\_INTなどのコア電圧、VCC\_AUXなどの周辺回路の
 まず、1.0\,Vの電源の立ち上がりを電源シーケンスの始点とする。
 
 1.0\,V系の電源が持つPower Goodが立ち上がってから5\,V系のDC-DCのPower Goodが立ち上がるまではおよそ8\,msであるため、5\,VのDC-DCのPGoodは1.8\,VのLDOのEN端子に接続されており、1.8\,Vは8\,ms以上遅れて立ち上がる。
-1.8\,VのLDOの出力は3.3\,VのDC-DCのEN端子に接続されており、LDOの遅延機能により更に14.1\,ms遅延してからPGを出力するため、3.3\,V系が立ち上がるのは電源シーケンス開始から22\,ms後となる。これらのタイミングシーケンスはFPGAの要求するタイミング条件を満たしている。
+1.8\,VのLDOの出力は3.3\,VのLDOのEN端子に接続されており、LDOの遅延機能により更に14.1\,ms遅延してからPGを出力するため、3.3\,V系が立ち上がるのは電源シーケンス開始から22\,ms後となる。これらのタイミングシーケンスはFPGAの要求するタイミング条件を満たしている。
 \begin{figure}[hbtp]
   \centering
   \includegraphics[width=85mm]{images/PowerSeq.pdf}
@@ -107,13 +108,13 @@ FPGAの電源はVCC\_INTなどのコア電圧、VCC\_AUXなどの周辺回路の
 \end{figure}
 
 \subsubsection{電圧調整}
-最もACアダプタに近いDC-DCコンバータはLT8625SPJV-1であり、これらの出力は1.2\,Vと5\,Vである。LT8625の出力電圧の制御はPGFB (Power Good Feedback) ピンに印加される電圧により行われ、出力電圧は
+最もACアダプタに近いDC-DCコンバータはLT8625SPJV-1であり、これらの出力は1.2\,Vと5\,Vである。LT8625の出力電圧はSETピンに接続された抵抗$R_{\mathrm{SET}}$により設定され、出力電圧は
 \begin{equation}
-  V_{\mathrm{OUT}} = 0.5\,\mathrm{V}\,(\pm 7.5\,\%) \times \left(1 + \frac{R_{\mathrm{pull\_up}}}{R_{\mathrm{pull\_down}}}\right)
+  V_{\mathrm{OUT}} = 100\,\mu\mathrm{A} \times R_{\mathrm{SET}}
 \end{equation}
-の分圧比によって決定される。本システムにおけるこれらの値はデータシートのリファレンス値に基づいている。
+によって決定される。本システムでは、1.2\,V用に12.1\,k$\Omega$、5\,V用に49.9\,k$\Omega$を使用している。PGFB (Power Good Feedback) ピンに接続された分圧抵抗は、出力電圧の設定ではなくPower Goodの検出に使用される。
 
-FPGAのVCC\_INTに接続される1.0\,V系の電圧は、図\ref{fig:lt3071}に示すLT3071のV00--V02ピンのプルアップ・プルダウンにより設定される。今回の回路では1.0\,Vが所望の出力電圧であるため、V02 = Z、V01 = Z、V00 = Zに設定している。また、LT3071にはMARGという電圧の微調整を行うピンがあり、$\pm 10\,\%$の電圧調整を行うことが可能である。この端子には可変抵抗が接続されているため、電圧を変更したい際には、適宜、可変抵抗を変えて出力電圧を調整されたい。
+FPGAのVCC\_INTに接続される1.0\,V系の電圧は、図\ref{fig:lt3071}に示すLT3071のV00--V02ピンのプルアップ・プルダウンにより設定される。今回の回路では1.0\,Vが所望の出力電圧であるため、V02 = GND、V01 = Z、V00 = Zに設定している。また、LT3071にはMARGという電圧の微調整を行うピンがあり、$\pm 10\,\%$の電圧調整を行うことが可能である。この端子には可変抵抗が接続されているため、電圧を変更したい際には、適宜、可変抵抗を変えて出力電圧を調整されたい。
 
 \begin{figure}[h]
   \centering
@@ -125,8 +126,8 @@ FPGAのVCC\_INTに接続される1.0\,V系の電圧は、図\ref{fig:lt3071}に�
 %==============================================================
 \subsection{クロックシステム}
 %==============================================================
-SHAMIKOのクロック源は基板上に設置された発振子と、外部入力用のBNC端子の二種類である。図\ref{fig:clock}にそれぞれのFPGAのクロック回路の概略図を示す。
-水晶発振子はシングルエンドになっており、FPGAのクロック入力端子のP側に接続されている。オシレータの型番はHCI 1532P-48.000KWVDTであり、信号周波数は48\,MHzである。BNC端子は差動ペアになっており、ファンクションジェネレータなどからクロックを入力することができる。また、GPIOピンのうち2ピンがクロックピンとして利用可能である。
+SHAMIKOのクロック源は基板上に設置された発振子と、外部入力用のSMA端子の二種類である。図\ref{fig:clock}にそれぞれのFPGAのクロック回路の概略図を示す。
+水晶発振子はシングルエンドになっており、FPGAのクロック入力端子のP側に接続されている。オシレータの型番はHCI 1532H-48.000GWVATSであり、信号周波数は48\,MHzである。SMA端子は差動ペアになっており、ファンクションジェネレータなどからクロックを入力することができる。また、GPIOピンのうち2ピンがクロックピンとして利用可能である。
 
 \begin{figure}[htbp]
  \centering
@@ -136,7 +137,7 @@ SHAMIKOのクロック源は基板上に設置された発振子と、外部入�
 \end{figure}
 
 
-Controller FPGAとMain FPGAのそれぞれのピンはそれぞれ表\ref{tb:mainclk}と表\ref{tb:ctrlclk}に示されている。
+Control FPGAとMain FPGAのそれぞれのピンはそれぞれ表\ref{tb:mainclk}と表\ref{tb:ctrlclk}に示されている。
 
 \begin{table}[htbp]
   \centering
@@ -155,7 +156,7 @@ Controller FPGAとMain FPGAのそれぞれのピンはそれぞれ表\ref{tb:mai
   \end{minipage}\hfill
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \caption{Controller FPGAのクロックピン}
+    \caption{Control FPGAのクロックピン}
     \label{tb:ctrlclk}
     \begin{tabular}{|l|l|} \hline
       信号名 & Control FPGA \\ \hline \hline
@@ -180,11 +181,11 @@ Controller FPGAとMain FPGAのそれぞれのピンはそれぞれ表\ref{tb:mai
   \item \textbf{DONE}：コンフィグレーションが完了したことを示すピン
 \end{itemize}
 
-上から2段目はコンフィグレーションモードの設定ピンであり、3\,bitある。今回の基板ではQSPIのPROMが接続されているため、PROMに書き込むためのマスターSPI（3'b001）と、デバッグに用いるJTAG（3'b101）の2つのモードを使用する。SPIのデータ信号の本数などの詳細な設定はVivadoおよびVitis上で行う。
+上から2段目はコンフィグレーションモードの設定ピンであり、3\,bitある。今回の基板ではQSPIのPROMが接続されているため、PROMから起動するためのマスターSPI（3'b001）と、デバッグに用いるJTAG（3'b101）の2つのモードを使用する。SPIのデータ信号の本数などの詳細な設定はVivadoおよびVitis上で行う。
 
 上から3段目はJTAGピンである。今回のシステムはIOが3.3\,Vであるため、3.3\,Vの信号を入力する必要がある。JTAGコネクタとJTAGピンの間にはバッファが設置されている。
 
-PROMはFPGAの回路構成データを格納しているROMである。SHAMIKOにはControl FPGAとMain FPGAの両方において64\,MBの容量のPROMが搭載されている。Spartan-7とPROMの間はQSPIで接続されており、Vivado上の設定から利用することができる。
+PROMはFPGAの回路構成データを格納しているROMである。SHAMIKOにはControl FPGAとMain FPGAの両方において64\,Mbit（8\,MB）の容量のPROMが搭載されている。Spartan-7とPROMの間はQSPIで接続されており、Vivado上の設定から利用することができる。
 
 \begin{figure}[htbp]
   \centering
@@ -203,33 +204,8 @@ PROMはFPGAの回路構成データを格納しているROMである。SHAMIKO�
     \label{tab:config_main}
     \begin{tabular}{|l|l|} \hline
        信号名 &  Main FPGA \\ \hline \hline
-      C\_DONE & G5  \\
-      C\_INIT\_B & L5  \\
-      C\_CONFIG\_M0 & M5  \\
-      C\_CONFIG\_M1 & N5  \\
-      C\_CONFIG\_M2 & M6  \\
-      PROGRAM\_B\_0 & J5  \\
-      TCK\_0 & E5  \\
-      TDI\_0 & E5  \\
-      TDO\_0 & K4  \\
-      TMS\_0 & K5  \\
-      C\_S\_CLOCK & F5  \\
-      C\_S\_SELECTn & L11  \\
-      C\_S\_D0 & H14  \\
-      C\_S\_D1 & H15  \\
-      C\_S\_D2 & J12  \\
-      C\_S\_D3 & K13  \\ \hline
-    \end{tabular}
-    % TODO: 原文ではC_S_D0が4行重複していたためD0-D3に修正。TCK_0とTDI_0が同じE5になっている点も要確認
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.48\textwidth}
-    \centering
-    \caption{Control FPGAのコンフィグレーション関連IO接続}
-    \label{tab:config_control}
-    \begin{tabular}{|l|l|} \hline
-       信号名 &  Control FPGA \\ \hline \hline
-      M\_DONE & U4  \\
-      M\_INIT\_B & Y4  \\
+      M\_DONE & U9  \\
+      M\_INIT\_B & T9  \\
       M\_CONFIG\_M0 & T11  \\
       M\_CONFIG\_M1 & T10  \\
       M\_CONFIG\_M2 & U10  \\
@@ -245,7 +221,30 @@ PROMはFPGAの回路構成データを格納しているROMである。SHAMIKO�
       M\_S\_D2 & N21  \\
       M\_S\_D3 & N22  \\ \hline
     \end{tabular}
-    % TODO: 原文ではM_S_D0が4行重複していたためD0-D3に修正
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \caption{Control FPGAのコンフィグレーション関連IO接続}
+    \label{tab:config_control}
+    \begin{tabular}{|l|l|} \hline
+       信号名 &  Control FPGA \\ \hline \hline
+      C\_DONE & G5  \\
+      C\_INIT\_B & L5  \\
+      C\_CONFIG\_M0 & M5  \\
+      C\_CONFIG\_M1 & N5  \\
+      C\_CONFIG\_M2 & M6  \\
+      PROGRAM\_B\_0 & J5  \\
+      TCK\_0 & E5  \\
+      TDI\_0 & L4  \\
+      TDO\_0 & K4  \\
+      TMS\_0 & K5  \\
+      C\_S\_CLOCK & F5  \\
+      C\_S\_SELECTn & L11  \\
+      C\_S\_D0 & H14  \\
+      C\_S\_D1 & H15  \\
+      C\_S\_D2 & J12  \\
+      C\_S\_D3 & K13  \\ \hline
+    \end{tabular}
   \end{minipage}
 \end{table}
 
@@ -259,9 +258,7 @@ PROMはFPGAの回路構成データを格納しているROMである。SHAMIKO�
 %==============================================================
 
 \subsubsection{FPGA間のIO接続}
-表\ref{tab:interconnect1}および表\ref{tab:interconnect2}にFPGA間の接続について示す。FPGAは64\,bitのデータ信号、2\,bitのクロック信号、4\,bitの制御信号の計70本の信号線で接続されている。それぞれの信号線の役割は固定ではないため、ユーザーは任意の機能をアサインできる。
-% TODO: 本文では「5bitの制御信号」（システム構成節）と「4bitの制御信号＋2bitクロック」（本節）の記述が
-% 混在しており、表にはCTRL0-CTRL4の5本が記載されています。信号の内訳を統一してください。
+表\ref{tab:interconnect1}および表\ref{tab:interconnect2}にFPGA間の接続について示す。FPGAは64\,bitのデータ信号と5\,bitの制御信号の計69本の信号線で接続されている。それぞれの信号線の役割は固定ではないため、ユーザーは任意の機能をアサインできる。
 
 \begin{table}[htbp]
   \centering
@@ -281,21 +278,21 @@ PROMはFPGAの回路構成データを格納しているROMである。SHAMIKO�
     MC\_IC\_D5 & A9 & B8 \\
     MC\_IC\_D6 & B9 & A7 \\
     MC\_IC\_D7 & A10 & B7 \\
-    MC\_IC\_D8 & B10 & B6 \\
-    MC\_IC\_D9 & A11 & A10 \\
+    MC\_IC\_D8 & B10 & A6 \\
+    MC\_IC\_D9 & A11 & B6 \\
     MC\_IC\_D10 & B11 & A5 \\
     MC\_IC\_D11 & A12 & C5 \\
     MC\_IC\_D12 & B12 & A4 \\
     MC\_IC\_D13 & A13 & B3 \\
     MC\_IC\_D14 & B13 & A3 \\
     MC\_IC\_D15 & A14 & A2 \\
-    MC\_IC\_D16 & B13 & B2 \\
-    MC\_IC\_D17 & B15 & B10 \\
+    MC\_IC\_D16 & B14 & B2 \\
+    MC\_IC\_D17 & B15 & B1 \\
     MC\_IC\_D18 & C14 & C2 \\
     MC\_IC\_D19 & C15 & C1 \\
     MC\_IC\_D20 & D15 & D2 \\
     MC\_IC\_D21 & E14 & D1 \\
-    MC\_IC\_D22 & E15 & E12 \\
+    MC\_IC\_D22 & E15 & E2 \\
     MC\_IC\_D23 & F14 & E1 \\
     MC\_IC\_D24 & F15 & F1 \\
     MC\_IC\_D25 & G14 & G2 \\
@@ -305,8 +302,6 @@ PROMはFPGAの回路構成データを格納しているROMである。SHAMIKO�
     MC\_IC\_D29 & K15 & J1 \\
     MC\_IC\_D30 & L14 & K2 \\ \hline
     \end{tabular}
-    % TODO: D9のMain側A10がD1と重複、D17のMain側B10がD0と重複、
-    % Control側B13がD14/D16で重複しています。要確認
   \end{minipage}\hfill
   \begin{minipage}[t]{0.48\textwidth}
     \centering
@@ -350,7 +345,7 @@ PROMはFPGAの回路構成データを格納しているROMである。SHAMIKO�
     MC\_IC\_CTRL0 & C13 & V1 \\
     MC\_IC\_CTRL1 & E11 & W1 \\
     MC\_IC\_CTRL2 & F11 & W4 \\
-    MC\_IC\_CTRL3 & G11 & E5 \\
+    MC\_IC\_CTRL3 & G11 & W5 \\
     MC\_IC\_CTRL4 & H11 & T6 \\ \hline
     \end{tabular}
   \end{minipage}
@@ -368,13 +363,13 @@ PROMはFPGAの回路構成データを格納しているROMである。SHAMIKO�
 
 
 図\ref{fig:pinmap_fpga}にそれぞれFPGAと汎用GPIOポートのピン配置を示す。
-Controller FPGAは8本のGPIOピン、Main FPGAは26本のGPIOピンを持つ。すべてのIOポートの電圧レベルは3.3\,Vである。
+Control FPGAは6本のGPIOピン、Main FPGAは26本のGPIOピンを持つ。すべてのIOポートの電圧レベルは3.3\,Vである。
 これらのGPIOのうち2本はそれぞれクロック入力用のピンにアサインされている。しかしながら、これらのピンはインピーダンスの整合が取れているわけではないため、GPIOとして入力する場合でも、クロック入力として利用する場合であっても、シングルエンド入力として利用することを推奨する。
 
 \begin{figure}[h]
   \centering
   \includegraphics[width=120mm]{images/Pinheader.pdf}
-  \caption{Controller FPGAおよびMain FPGAのGPIOピンヘッダ}
+  \caption{Control FPGAおよびMain FPGAのGPIOピンヘッダ}
   \label{fig:pinmap_fpga}
 \end{figure}
 
@@ -399,8 +394,8 @@ Controller FPGAは8本のGPIOピン、Main FPGAは26本のGPIOピンを持つ。
   \renewcommand{\arraystretch}{0.9}
   \begin{tabular}{|l|l|l|} \hline
     信号名 & FT600 & Control FPGA \\ \hline \hline
-    FT600\_DATA0 & DATA\_0 & H1 \\
-    FT600\_DATA1 & DATA\_1 & G1 \\
+    FT600\_DATA0 & DATA\_0 & C4 \\
+    FT600\_DATA1 & DATA\_1 & F3 \\
     FT600\_DATA2 & DATA\_2 & F2 \\
     FT600\_DATA3 & DATA\_3 & F1 \\
     FT600\_DATA4 & DATA\_4 & E2 \\
@@ -415,7 +410,7 @@ Controller FPGAは8本のGPIOピン、Main FPGAは26本のGPIOピンを持つ。
     FT600\_DATA13 & DATA\_13 & A3 \\
     FT600\_DATA14 & DATA\_14 & B4 \\
     FT600\_DATA15 & DATA\_15 & A4 \\
-    FT600\_CLK & CLK & C4 \\
+    FT600\_CLK & CLK & F4 \\
     FT600\_BE0 & BE0 & H2 \\
     FT600\_BE1 & BE1 & H3 \\
     FT600\_TXE & TXE & H4 \\
@@ -425,8 +420,8 @@ Controller FPGAは8本のGPIOピン、Main FPGAは26本のGPIOピンを持つ。
     FT600\_RD & RD & E3 \\
     FT600\_OE & OE & D3 \\
     FT600\_WAKEUP & $\sim$WAKEUP & D4 \\
-    FT600\_GPIO0 & GPIO0 & B5 \\
-    FT600\_GPIO1 & GPIO1 & C5 \\ \hline
+    FT600\_GPIO0 & GPIO0 & C5 \\
+    FT600\_GPIO1 & GPIO1 & B5 \\ \hline
   \end{tabular}
 \end{table}
 
@@ -440,14 +435,14 @@ Controller FPGAは8本のGPIOピン、Main FPGAは26本のGPIOピンを持つ。
     \label{tab:ft2232_control}
     \begin{tabular}{|l|l|l|} \hline
       信号名 & FT2232 & Control FPGA \\ \hline \hline
-      BDBUS\_D7 & BDBUS0 & N1 \\
-      BDBUS\_D8 & BDBUS1 & M1 \\
-      BDBUS\_D9 & BDBUS2 & M2 \\
-      BDBUS\_D10 & BDBUS3 & L1 \\
-      BDBUS\_D11 & BDBUS4 & K1 \\
-      BDBUS\_D12 & BDBUS5 & K2 \\
-      BDBUS\_D13 & BDBUS6 & J1 \\
-      BDBUS\_D14 & BDBUS7 & J2 \\
+      BDBUS\_D0 & BDBUS0 & N1 \\
+      BDBUS\_D1 & BDBUS1 & M1 \\
+      BDBUS\_D2 & BDBUS2 & M2 \\
+      BDBUS\_D3 & BDBUS3 & L1 \\
+      BDBUS\_D4 & BDBUS4 & K1 \\
+      BDBUS\_D5 & BDBUS5 & K2 \\
+      BDBUS\_D6 & BDBUS6 & J1 \\
+      BDBUS\_D7 & BDBUS7 & J2 \\
       BCBUS0\_RXF\_B & BCBUS0 & P2 \\
       BCBUS1\_TXF\_B & BCBUS1 & P3 \\
       BCBUS2\_RD\_B & BCBUS2 & N2 \\
@@ -493,14 +488,14 @@ Controller FPGAは8本のGPIOピン、Main FPGAは26本のGPIOピンを持つ。
 %==============================================================
 図\ref{fig:PowerMeasure}に電力測定回路の概略図を示す。
 
-SHAMIKOのMain FPGAコア電圧の電源ラインにはシャント抵抗が挿入されており、その両端にはBNC端子が接続されている。FPGAのコアが電力を消費するとシャント抵抗両端の電位差が変化するため、演算により消費される電力が電位差となって現れる。
+SHAMIKOのMain FPGAコア電圧の電源ラインにはシャント抵抗が挿入されており、その両端にはSMA端子が接続されている。FPGAのコアが電力を消費するとシャント抵抗両端の電位差が変化するため、演算により消費される電力が電位差となって現れる。
 
 SHAMIKOに搭載されているFPGAはSpartan-7であり、Spartan-7にはコア電圧であるVCC\_INTとBRAMの電源であるVCC\_BRAMが存在する。SHAMIKOでは、コア電源のみ、もしくはコア電源およびBRAM電源の両方の消費電力を測定可能になっている。この切り替えは、基板上にある0\,$\Omega$のジャンパー抵抗で行う。また、SHAMIKOのコア電源は電圧変化を平滑化させないために、バイパスコンデンサをデフォルトで未実装としている。一方、BRAM電源にはデフォルトでバイパスコンデンサが接続されているため、必要に応じて除去されたい。
 
 SHAMIKOの消費電力の測定方法は二種類存在する。
 \begin{enumerate}
-  \item \textbf{基板上のアンプによる測定}：SHAMIKOの基板上にはSAKURA-Gと同等の電圧増幅回路が設置されている。この増幅回路の出力はBNC端子に接続されているため、オシロスコープに接続するだけで電力を観察することができる。
-  \item \textbf{シャント抵抗両端の直接測定}：シャント抵抗の両端にはBNC端子が存在する。この2つのBNC端子を差動増幅回路に入力し、電位差の変化を観察することでも消費電力変動を観測することが可能である。
+  \item \textbf{基板上のアンプによる測定}：SHAMIKOの基板上にはSAKURA-Gと同等の電圧増幅回路が設置されている。この増幅回路の出力はSMA端子に接続されているため、オシロスコープに接続するだけで電力を観察することができる。
+  \item \textbf{シャント抵抗両端の直接測定}：シャント抵抗の両端にはSMA端子が存在する。この2つのSMA端子を差動増幅回路に入力し、電位差の変化を観察することでも消費電力変動を観測することが可能である。
 \end{enumerate}
 
 \begin{figure}[htbp]
@@ -510,8 +505,10 @@ SHAMIKOの消費電力の測定方法は二種類存在する。
   \label{fig:PowerMeasure}
 \end{figure}
 
+\clearpage
 %==============================================================
 \section{基板設計データ}
 %==============================================================
-以下回路図を連結
+以下に回路図を示す。
+\includepdf[pages=1-20,landscape=true]{../schematic.pdf}
 \end{document}
